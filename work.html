@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Work and Projects | Mohzam Majeed Sheikh</title>
+<meta name="description" content="Projects by Mohzam Majeed Sheikh: completed work and what is coming next.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Mohzam Majeed Sheikh">
+<meta name="theme-color" content="#0f4c43">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohzam Majeed Sheikh">
+<meta property="og:title" content="Work and Projects | Mohzam Majeed Sheikh">
+<meta property="og:description" content="Projects by Mohzam Majeed Sheikh: completed work and what is coming next.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="./">Mohzam Majeed Sheikh</a>
+<nav aria-label="Main"><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main"><div class="band"><div class="wrap"><h1>My work</h1><p>Projects made and planned by Mohzam Majeed Sheikh.</p></div></div><section><div class="wrap"><div class="head"><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="made" aria-pressed="false">Made</button><button type="button" data-f="next" aria-pressed="false">Coming next</button></div></div><div class="grid"><article class="card" data-s="made"><div class="shot" aria-hidden="true">+</div><div class="meta"><span>Made</span><span></span></div><h2>Project coming soon</h2><p>Details of this work will be added here.</p></article><article class="card" data-s="made"><div class="shot" aria-hidden="true">+</div><div class="meta"><span>Made</span><span></span></div><h2>Project coming soon</h2><p>Details of this work will be added here.</p></article><article class="card next" data-s="next"><div class="shot" aria-hidden="true">+</div><div class="meta"><span>Coming next</span><span></span></div><h2>Next project</h2><p>Something new is on the way.</p></article></div><p class="muted" id="none" role="status" hidden>Nothing here yet. New work will appear soon.</p></div></section>
+<script>
+const buttons = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.card');
+buttons.forEach(b => b.addEventListener('click', () => {
+  buttons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  cards.forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.s !== b.dataset.f);
+  document.getElementById('none').hidden = [...cards].some(c => !c.hidden);
+}));
+</script></main>
+<footer><div class="wrap"><span>© 2026 Mohzam Majeed Sheikh</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
+</body>
+</html>
