@@ -63,9 +63,13 @@ export function render(data, page, slug, images = {}) {
   const s = data.settings, services = live(data.services), projects = live(data.projects), pages = live(data.pages), name = s.name;
   let title = s.seo_title, desc = s.seo_desc, main = '', missing = false;
   if (page === 'home') {
-    const photo = safeImg(images[s.photo]);
     const stats = [1, 2, 3].filter(i => s[`stat${i}_num`]).map(i => `<div><strong><b>${esc(s[`stat${i}_num`])}</b> ${esc(s[`stat${i}_top`])}</strong><span>${esc(s[`stat${i}_bottom`])}</span></div>`).join('');
-    main = `<section class="hero">${photo ? `<img class="avatar" src="${photo}" alt="${esc(name)}">` : ''}<h1>${esc(name)}</h1><p class="role">${esc(s.role)}</p><p class="intro">${esc(s.intro)}</p><div class="btns"><a class="btn" href="portfolio.html">View Work</a><a class="btn ghost" href="contact.html">Contact</a></div></section>`
+    const words = String(name).trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
+    main = `<section class="hero">`
+      + (s.cta_text ? `<p class="badge"><i></i>${esc(s.cta_text)}</p>` : '')
+      + `<h1>${esc(words.join(' '))}${last ? ` <em>${esc(last)}</em>` : ''}</h1><p class="role">${esc(s.role)}</p><p class="intro">${esc(s.intro)}</p>`
+      + `<div class="btns"><a class="btn gold" href="portfolio.html">View Work</a><a class="btn ghost" href="contact.html">Contact</a></div>`
+      + `<div class="art" aria-hidden="true"><div class="win"><b></b><b></b><b></b><span></span><span></span><span></span><span></span></div><div class="phone"><span></span><span></span><span></span></div><div class="chip">&lt;/&gt;</div></div></section>`
       + (stats ? `<div class="card stats">${stats}</div>` : '')
       + (services.length ? `<section><h2 class="u">Services</h2>${serviceList(services)}</section>` : '')
       + (projects.length ? `<section><div class="row"><h2 class="u">Portfolio</h2><a href="portfolio.html">See All →</a></div>${grid(projects.slice(0, 4), images)}</section>` : '');
@@ -101,7 +105,8 @@ export function render(data, page, slug, images = {}) {
   const current = { home: 'index.html', services: 'services.html', portfolio: 'portfolio.html', contact: 'contact.html' }[page] || (slug === 'about' ? 'about.html' : '');
   const nav = [['index.html', 'Home'], ['about.html', 'About'], ['services.html', 'Services'], ['portfolio.html', 'Portfolio'], ['contact.html', 'Contact']]
     .filter(n => n[0] !== 'about.html' || pages.some(p => p.slug === 'about'));
-  const header = `<a class="brand" href="index.html">${esc(s.brand)}</a><div class="tools"><nav id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><button id="menu" class="ib" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button><button id="theme" class="ib" aria-label="Switch light or dark theme">☾</button></div>`;
+  const logo = safeImg(images[s.photo]);
+  const header = `<a class="brand" href="index.html" aria-label="${esc(name)} - home"><span class="logo">M${logo ? `<img src="${logo}" alt="">` : ''}</span></a><p class="greet"><strong data-greet>👋 Hello!</strong><span>Welcome</span></p><div class="tools"><nav id="nav" aria-label="Main">${nav.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><button id="menu" class="ib" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button><button id="theme" class="ib" aria-label="Switch light or dark theme">☾</button></div>`;
   const social = [['github', 'GitHub'], ['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['facebook', 'Facebook']].filter(([k]) => web(s[k])).map(([k, t]) => `<a rel="me noopener" href="${esc(s[k])}">${t}</a>`).join('');
   const footer = (page === 'contact' ? '' : `<section class="cta"><h2>${esc(s.cta_title)}</h2><p>${esc(s.cta_text)}</p><a class="btn gold" href="contact.html">${esc(s.cta_button)}</a></section>`)
     + `<footer class="wrap"><p>${pages.filter(p => yes(p.footer)).map(p => `<a href="${link('pages', p.slug)}">${esc(p.title)}</a>`).join('')}<a href="contact.html">Contact</a></p><p>${social}</p><p>© ${new Date().getFullYear()} ${esc(name)}${s.location ? ' — ' + esc(s.location) : ''}</p></footer>`;

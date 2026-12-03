@@ -14,7 +14,7 @@ const say = (text, bad) => { const n = $('#note'); n.textContent = text; n.hidde
 const fail = e => say(e.code === 'permission-denied' ? 'Permission denied. Publish firestore.rules with your own User UID in it (see README).' : 'Something went wrong: ' + (e.code || e.message), true);
 
 const groups = {
-  'Profile': { brand: 'Logo text', name: 'Full name', role: 'Job title', intro: 'Introduction', location: 'Location' },
+  'Profile': { name: 'Full name', role: 'Job title', intro: 'Introduction', location: 'Location' },
   'Statistics (empty number hides it)': { stat1_num: 'Stat 1 number', stat1_top: 'Stat 1 word', stat1_bottom: 'Stat 1 label', stat2_num: 'Stat 2 number', stat2_top: 'Stat 2 word', stat2_bottom: 'Stat 2 label', stat3_num: 'Stat 3 number', stat3_top: 'Stat 3 word', stat3_bottom: 'Stat 3 label' },
   'Bottom banner': { cta_title: 'Heading', cta_text: 'Text', cta_button: 'Button' },
   'Contact and social': { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp number with country code', github: 'GitHub URL', linkedin: 'LinkedIn URL', instagram: 'Instagram URL', facebook: 'Facebook URL' },
@@ -81,7 +81,7 @@ function onSubmit(form, work) {
 function settings() {
   const s = data.settings;
   app.innerHTML = '<h1>Settings</h1><form class="form">' + Object.entries(groups).map(([g, f]) =>
-    `<fieldset class="card"><legend>${g}</legend>${Object.entries(f).map(([k, l]) => field(k, l, s[k], ['intro', 'seo_desc'].includes(k))).join('')}${g === 'Profile' ? picker(s.photo, 'Profile photo (optional)') : ''}</fieldset>`).join('')
+    `<fieldset class="card"><legend>${g}</legend>${Object.entries(f).map(([k, l]) => field(k, l, s[k], ['intro', 'seo_desc'].includes(k))).join('')}${g === 'Profile' ? picker(s.photo, 'Logo photo, shown at the top left (a square picture works best; "M" shows if empty)') : ''}</fieldset>`).join('')
     + '<button class="btn">Save settings</button></form>';
   onSubmit(app.querySelector('form'), async fd => {
     const next = { ...s }, old = s.photo, file = fd.get('file');
